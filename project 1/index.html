@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secret Page</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      font-family: 'Times New Roman', Times, serif;
+      background: #F7CAC9;
+      color: #F75270;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      background: #e37b84;
+      color: rgb(246, 204, 204);
+      cursor: pointer;
+    }
+    .error {
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>🔐 Many days have passed and many more will come
+But on a night under the Scorpio moon
+My soulmate was born a twin of my soul
+And fate wove our paths to make us whole
+From that moment on a friendship so true
+A bond like no other between me and you </h2>
+  <input type="password" id="password" placeholder="Enter Password">
+  <button onclick="checkPassword()">Enter</button>
+  <div class="error" id="error"></div>
+
+  <script>
+    function checkPassword() {
+      const pass = document.getElementById("password").value;
+      if (pass === "2710") {
+        window.location.href = "love.html";
+      } else {
+        document.getElementById("error").innerText = "wrong password ya kosomk";
+      }
+    }
+  </script>
+</body>
+</html>
