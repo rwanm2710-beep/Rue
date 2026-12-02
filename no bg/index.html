@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Wonderland</title>
+
+<style>
+•⁠  ⁠{
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #173b35;
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #ffe6a3;
+}
+
+#game {
+    max-width: 1100px;
+    margin: auto;
+    padding: 15px;
+}
+
+.scene {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 4px solid #e8d5a0;
+    border-radius: 15px;
+    background: #eee;
+}
+
+.scene > img,
+.scene .layer {
+    position: absolute;
+    object-fit: contain;
+}
+
+.background {
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    z-index: 0;
+    object-fit: cover !important;
+}
+
+.outfit-layer {
+    width: 66.6667%;
+    height: 100%;
+    left: 16.6667%;
+    top: 0;
+    z-index: 4;
+    object-fit: contain;
+}
+
+.hair-layer { z-index: 5; }
+.dress-layer { z-index: 4; }
+.shoe-layer { z-index: 6; }
+.hat-layer { z-index: 7; }
+
+.tree {
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    z-index: 2;
+    object-fit: contain;
+    object-position: right bottom;
+}
+
+.decoration {
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    z-index: 3;
+    object-fit: contain;
+    object-position: right bottom;
+}
+
+.friend {
+    width: 28%;
+    height: 75%;
+    right: 3%;
+    bottom: 0;
+    z-index: 8;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+button {
+    border: 2px solid #f4d99c;
+    background: #a72e3b;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button:hover,
+button.active {
+    background: #e6a64c;
+    color: #173b35;
+}
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+    background: #ffffff15;
+    border-radius: 15px;
+    min-height: 110px;
+}
+
+.gallery img {
+    width: 90px;
+    height: 100px;
+    object-fit: contain;
+    background: #ffffff20;
+    border: 2px solid #e8d5a0;
+    border-radius: 10px;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.gallery img:hover {
+    border: 3px solid #ffdc75;
+    transform: scale(1.05);
+}
+
+h2 {
+    color: #ffe6a3;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#message {
+    color: #ffe6a3;
+    min-height: 25px;
+    margin: 10px;
+}
+
+@media(max-width:600px) {
+    header { font-size: 22px; }
+    button { padding: 9px 12px; font-size: 12px; }
+    .gallery img { width: 65px; height: 75px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>🎄 Christmas Wonderland 🎄</header>
+
+<div id="game">
+
+    <!-- STAGE 1 -->
+    <section id="stage1">
+
+        <h2>Stage 1 - Dress Up</h2>
+
+        <div class="scene">
+            <img src="background.png" class="background">
+
+            <img id="hairPreview" class="outfit-layer hair-layer">
+            <img id="dressPreview" class="outfit-layer dress-layer">
+            <img id="shoePreview" class="outfit-layer shoe-layer">
+            <img id="hatPreview" class="outfit-layer hat-layer">
+        </div>
+
+        <div class="controls">
+            <button onclick="showCategory('hair',this)">
+                Hair
+            </button>
+
+            <button onclick="showCategory('dress',this)">
+                Dress
+            </button>
+
+            <button onclick="showCategory('shoe',this)">
+                Shoes
+            </button>
+
+            <button onclick="showCategory('hat',this)">
+                Accessories
+            </button>
+        </div>
+
+        <div id="items" class="gallery">
+            <p>Choose a category to start!</p>
+        </div>
+
+        <div class="controls">
+            <button onclick="saveOutfit()">
+                Save Outfit ✓
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- STAGE 2 -->
+    <section id="stage2" class="hidden">
+
+        <h2>Stage 2 - Decorate Your Tree</h2>
+
+        <div class="scene">
+            <img src="background.png" class="background">
+
+            <img id="treePreview" class="tree">
+
+            <img id="dec1" class="decoration">
+            <img id="dec2" class="decoration">
+            <img id="dec3" class="decoration">
+        </div>
+
+        <h3>Choose Your Christmas Tree</h3>
+
+        <div class="gallery" id="trees"></div>
+
+        <h3>Choose Your Decorations</h3>
+
+        <div class="gallery" id="decorations"></div>
+
+        <div class="controls">
+            <button onclick="saveTree()">
+                Save Tree ✓
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- STAGE 3 -->
+    <section id="stage3" class="hidden">
+
+        <h2>Stage 3 - Christmas Party</h2>
+
+        <div class="scene">
+
+            <img src="background.png" class="background">
+
+            <img id="finalTree" class="tree">
+
+            <img id="finalDec1" class="decoration">
+            <img id="finalDec2" class="decoration">
+            <img id="finalDec3" class="decoration">
+
+            <img id="finalHair" class="outfit-layer hair-layer">
+            <img id="finalDress" class="outfit-layer dress-layer">
+            <img id="finalShoe" class="outfit-layer shoe-layer">
+            <img id="finalHat" class="outfit-layer hat-layer">
+
+            <img id="friend" class="friend hidden">
+
+        </div>
+
+        <div class="controls">
+            <button onclick="toggleFriend()">
+                Add / Remove Character
+            </button>
+
+            <button onclick="saveFinalScene()">
+                Save Final Scene
+            </button>
+        </div>
+
+    </section>
+
+
+    <div id="message"></div>
+
+    <div class="controls">
+        <button onclick="goToStage(1)">Stage 1</button>
+        <button onclick="goToStage(2)">Stage 2</button>
+        <button onclick="goToStage(3)">Stage 3</button>
+    </div>
+
+</div>
+
+
+<script>
+
+// =================================
+// GAME DATA
+// =================================
+
+const assets = {
+    hair: [
+        "hair1.png",
+        "hair2.png",
+        "hair3.png"
+    ],
+
+    dress: [
+        "dress1.png",
+        "dress2.png",
+        "dress3.png",
+        "dress5.png"
+    ],
+
+    shoe: [
+        "shoe1.png",
+        "shoe2.png",
+        "shoe3.png",
+        "shoe4.png"
+    ],
+
+    hat: [
+        "hat1.png",
+        "hat2.png",
+        "accbut.png"
+    ],
+
+    trees: [
+        "tree1.png",
+        "tree2.png",
+        "tree3.png"
+    ],
+
+    decorations: [
+        "decoration1.png",
+        "decoration2.png",
+        "decoration3.png"
+    ]
+};
+
+
+// =================================
+// PLAYER SELECTIONS
+// =================================
+
+let outfit = {
+    hair: "",
+    dress: "",
+    shoe: "",
+    hat: ""
+};
+
+let selectedTree = "";
+let selectedDecorations = [];
+
+
+// =================================
+// STAGE NAVIGATION
+// =================================
+
+function goToStage(number) {
+
+    document.getElementById("stage1").classList.add("hidden");
+    document.getElementById("stage2").classList.add("hidden");
+    document.getElementById("stage3").classList.add("hidden");
+
+    document.getElementById("stage" + number)
+        .classList.remove("hidden");
+
+    if (number === 2) loadTreeOptions();
+
+    if (number === 3) loadFinalScene();
+
+    window.scrollTo(0, 0);
+}
+
+
+// =================================
+// STAGE 1 - DRESS UP
+// =================================
+
+function showCategory(category, button) {
+
+    const gallery = document.getElementById("items");
+
+    gallery.innerHTML = "";
+
+    document.querySelectorAll("#stage1 .controls button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    assets[category].forEach(file => {
+
+        const img = document.createElement("img");
+
+        img.src = file;
+        img.alt = file;
+
+        img.onclick = () => selectItem(category, file);
+
+        gallery.appendChild(img);
+
+    });
+
+}
+
+
+function selectItem(category, file) {
+
+    outfit[category] = file;
+
+    const previewIds = {
+        hair: "hairPreview",
+        dress: "dressPreview",
+        shoe: "shoePreview",
+        hat: "hatPreview"
+    };
+
+    document.getElementById(previewIds[category]).src = file;
+
+    document.getElementById("message").textContent =
+        "Selected: " + file;
+
+}
+
+
+// =================================
+// SAVE OUTFIT
+// =================================
+
+function saveOutfit() {
+
+    if (!outfit.dress) {
+        alert("Please choose a dress first!");
+        return;
+    }
+
+    localStorage.setItem(
+        "christmasOutfit",
+        JSON.stringify(outfit)
+    );
+
+    document.getElementById("message").textContent =
+        "Your outfit has been saved!";
+
+    goToStage(2);
+
+}
+
+
+// =================================
+// STAGE 2 - TREE DECORATION
+// =================================
+
+function loadTreeOptions() {
+
+    const treeGallery = document.getElementById("trees");
+    const decorGallery = document.getElementById("decorations");
+
+    treeGallery.innerHTML = "";
+    decorGallery.innerHTML = "";
+
+    assets.trees.forEach(file => {
+
+        const img = document.createElement("img");
+
+        img.src = file;
+
+        img.onclick = () => {
+
+            selectedTree = file;
+
+            document.getElementById("treePreview").src = file;
+
+        };
+
+        treeGallery.appendChild(img);
+
+    });
+
+
+    assets.decorations.forEach(file => {
+
+        const img = document.createElement("img");
+
+        img.src = file;
+
+        img.onclick = () => toggleDecoration(file);
+
+        decorGallery.appendChild(img);
+
+    });
+
+    updateDecorations();
+
+}
+
+
+function toggleDecoration(file) {
+
+    if (selectedDecorations.includes(file)) {
+
+        selectedDecorations =
+            selectedDecorations.filter(item => item !== file);
+
+    } else {
+
+        selectedDecorations.push(file);
+
+        if (selectedDecorations.length > 3) {
+            selectedDecorations.shift();
+        }
+
+    }
+
+    updateDecorations();
+
+}
+
+
+function updateDecorations() {
+
+    for (let i = 0; i < 3; i++) {
+
+        const image = document.getElementById("dec" + (i + 1));
+
+        image.src = selectedDecorations[i] || "";
+
+        image.style.display =
+            selectedDecorations[i] ? "block" : "none";
+
+    }
+
+}
+
+
+// =================================
+// SAVE TREE
+// =================================
+
+function saveTree() {
+
+    if (!selectedTree) {
+        alert("Choose a tree first!");
+        return;
+    }
+
+    localStorage.setItem("christmasTree", selectedTree);
+
+    localStorage.setItem(
+        "christmasDecorations",
+        JSON.stringify(selectedDecorations)
+    );
+
+    document.getElementById("message").textContent =
+        "Your tree has been saved!";
+
+    goToStage(3);
+
+}
+
+
+// =================================
+// STAGE 3 - FINAL SCENE
+// =================================
+
+function loadFinalScene() {
+
+    const savedOutfit = JSON.parse(
+        localStorage.getItem("christmasOutfit") || "{}"
+    );
+
+    const savedDecorations = JSON.parse(
+        localStorage.getItem("christmasDecorations") || "[]"
+    );
+
+    const savedTree = localStorage.getItem("christmasTree");
+
+    document.getElementById("finalTree").src =
+        savedTree || "";
+
+    document.getElementById("finalHair").src =
+        savedOutfit.hair || "";
+
+    document.getElementById("finalDress").src =
+        savedOutfit.dress || "";
+
+    document.getElementById("finalShoe").src =
+        savedOutfit.shoe || "";
+
+    document.getElementById("finalHat").src =
+        savedOutfit.hat || "";
+
+    for (let i = 0; i < 3; i++) {
+
+        const image = document.getElementById("finalDec" + (i + 1));
+
+        image.src = savedDecorations[i] || "";
+
+        image.style.display =
+            savedDecorations[i] ? "block" : "none";
+
+    }
+
+}
+
+
+// =================================
+// ADD EXTRA CHARACTER
+// =================================
+
+function toggleFriend() {
+
+    const friend = document.getElementById("friend");
+
+    friend.classList.toggle("hidden");
+
+    if (!friend.classList.contains("hidden")) {
+        friend.src = "us.png";
+    }
+
+}
+
+
+// =================================
+// SAVE FINAL SCENE
+// =================================
+
+function saveFinalScene() {
+
+    const data = {
+        outfit: outfit,
+        tree: selectedTree,
+        decorations: selectedDecorations
+    };
+
+    localStorage.setItem(
+        "finalChristmasScene",
+        JSON.stringify(data)
+    );
+
+    alert("Your Christmas scene is saved!");
+
+}
+
+</script>
+
+</body>
+</html>
